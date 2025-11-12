@@ -33,7 +33,7 @@ export const formatPrice = (amount) => {
  */
 const getVendorName = (site) => {
   const vendorMap = {
-    "btmc.vn": "Bảo Tín Mạnh Hải",
+    "btmc.vn": "Bảo Tín Minh Châu",
     ngoctham: "Ngọc Thẩm",
     vangphutai: "Vàng Phú Tài",
     "pnj.io": "PNJ",
@@ -46,6 +46,7 @@ const getVendorName = (site) => {
     baotinlanvy: "Bảo Tín Lan Vy",
     lamngocthanh: "Lâm Ngọc Thành",
     teokimtruc: "Teo Kim Trúc",
+    sjc: "SJC",
   };
 
   // Tìm key phù hợp trong vendorMap

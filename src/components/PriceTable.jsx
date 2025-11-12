@@ -26,21 +26,29 @@ const PriceTable = ({ vendorData }) => {
             </tr>
           </thead>
           <tbody>
-            {vendorData.items.map((item, index) => (
-              <tr
-                key={index}
-                className={item.purity === "9999" ? "highlight-9999" : ""}
-              >
-                <td className="product-name">
-                  {item.name || item.product}
-                  {item.purity === "9999" && (
-                    <span className="gold-badge">⭐ 9999</span>
-                  )}
-                </td>
-                <td className="price-buy">{formatPrice(item.buy)}</td>
-                <td className="price-sell">{formatPrice(item.sell)}</td>
-              </tr>
-            ))}
+            {vendorData.items.map((item, index) => {
+              const isGold9999 = item.purity === "9999";
+              const isSilver1kg = item.purity === "1KG_BAC_999";
+              const highlightClass = isGold9999
+                ? "highlight-9999"
+                : isSilver1kg
+                ? "highlight-silver"
+                : "";
+
+              return (
+                <tr key={index} className={highlightClass}>
+                  <td className="product-name">
+                    {item.name || item.product}
+                    {isGold9999 && <span className="gold-badge">⭐ 9999</span>}
+                    {isSilver1kg && (
+                      <span className="silver-badge">⭐ 1KG</span>
+                    )}
+                  </td>
+                  <td className="price-buy">{formatPrice(item.buy)}</td>
+                  <td className="price-sell">{formatPrice(item.sell)}</td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

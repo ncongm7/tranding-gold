@@ -1,11 +1,13 @@
+/* Header - Thiết kế Sang trọng & Hiện đại */
 .header {
-  background: linear-gradient(135deg, #b8860b 0%, #d4af37 100%);
+  background: linear-gradient(135deg, #b8860b 0%, #ffd700 100%);
   color: white;
-  padding: 1rem 2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 1.2rem 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   position: sticky;
   top: 0;
   z-index: 100;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
 }
 
 .header-content {
@@ -14,82 +16,139 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .header-left {
   display: flex;
   align-items: center;
-  gap: 1rem;
-}
-
-.logo {
-  font-size: 2.5rem;
-  animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.1);
-  }
 }
 
 .site-title {
   margin: 0;
-  font-size: 1.8rem;
+  font-size: 2rem;
   font-weight: 700;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  font-family: "Montserrat", "Arial", sans-serif;
+  color: white;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
 }
 
 .header-right {
   display: flex;
   align-items: center;
+  gap: 1.5rem;
 }
 
-.update-time {
-  background: rgba(255, 255, 255, 0.2);
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
-  backdrop-filter: blur(10px);
+/* Nút Zalo Group - Secondary Button (Outline Style) */
+.zalo-btn {
   display: flex;
-  gap: 0.5rem;
   align-items: center;
+  gap: 0.6rem;
+  padding: 0.65rem 1.2rem;
+  background: transparent;
+  border: 2px solid white;
+  border-radius: 8px;
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
 }
 
-.update-label {
+.zalo-btn:hover {
+  background: white;
+  color: #b8860b;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.zalo-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.zalo-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Thông tin Cập nhật - Văn bản tĩnh với Icon */
+.update-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  color: white;
   font-size: 0.9rem;
+}
+
+.clock-icon {
+  width: 20px;
+  height: 20px;
   opacity: 0.9;
 }
 
-.update-value {
-  font-weight: 700;
-  font-size: 1rem;
+.update-text {
+  font-weight: 500;
+  opacity: 0.95;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
   .header {
-    padding: 0.8rem 1rem;
+    padding: 1rem 1.2rem;
   }
 
   .site-title {
     font-size: 1.3rem;
   }
 
-  .logo {
-    font-size: 2rem;
+  .header-right {
+    gap: 1rem;
   }
 
-  .update-time {
-    padding: 0.4rem 0.8rem;
-    font-size: 0.85rem;
+  .zalo-btn {
+    padding: 0.5rem 0.9rem;
   }
 
-  .update-value {
-    font-size: 0.9rem;
+  .zalo-text {
+    display: none;
+  }
+
+  .zalo-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .update-info {
+    font-size: 0.8rem;
+  }
+
+  .update-text {
+    font-size: 0.75rem;
+  }
+
+  .clock-icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .site-title {
+    font-size: 1.1rem;
   }
 }

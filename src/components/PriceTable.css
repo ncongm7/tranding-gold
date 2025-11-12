@@ -1,7 +1,7 @@
 /* Dark Mode PriceTable Card */
 .price-table-card {
   background: var(--card-background);
-  border-radius: 12px;
+  border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   overflow: hidden;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -12,8 +12,8 @@
 }
 
 .price-table-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(250, 204, 21, 0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(250, 204, 21, 0.2);
   border-color: var(--accent-yellow);
 }
 
@@ -21,22 +21,22 @@
   background: var(--card-background);
   border-bottom: 2px solid var(--accent-yellow);
   color: var(--text-primary);
-  padding: 1.2rem 1.5rem;
+  padding: 0.6rem 0.8rem;
   text-align: center;
 }
 
 .vendor-name {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 0.85rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.3px;
   color: var(--accent-yellow);
 }
 
 .update-time {
-  margin: 0.5rem 0 0;
-  font-size: 0.85rem;
+  margin: 0.2rem 0 0;
+  font-size: 0.6rem;
   opacity: 0.95;
   font-weight: 500;
   color: var(--text-secondary);
@@ -47,7 +47,7 @@
   overflow-x: hidden;
   overflow-y: auto;
   flex: 1;
-  max-height: 320px;
+  max-height: 280px;
   scroll-behavior: smooth;
   background: var(--card-background);
 }
@@ -55,7 +55,7 @@
 .price-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.95rem;
+  font-size: 0.7rem;
 }
 
 .price-table thead {
@@ -66,14 +66,14 @@
 }
 
 .price-table th {
-  padding: 1rem 0.8rem;
+  padding: 0.5rem 0.4rem;
   text-align: left;
   font-weight: 700;
   color: var(--text-primary);
   border-bottom: 2px solid var(--border-color);
   text-transform: uppercase;
-  font-size: 0.85rem;
-  letter-spacing: 0.5px;
+  font-size: 0.6rem;
+  letter-spacing: 0.2px;
 }
 
 .col-product {
@@ -108,8 +108,22 @@
   color: var(--accent-yellow) !important;
 }
 
+/* Highlight màu bạc cho dòng có purity = "1KG_BAC_999" */
+.price-table tbody tr.highlight-silver {
+  background-color: rgba(65, 34, 240, 0.15) !important;
+  font-weight: 600;
+}
+
+.price-table tbody tr.highlight-silver:hover {
+  background-color: rgba(192, 192, 192, 0.25) !important;
+}
+
+.price-table tbody tr.highlight-silver td {
+  color: #c0c0c0 !important;
+}
+
 .price-table td {
-  padding: 0.9rem 0.8rem;
+  padding: 0.5rem 0.4rem;
   color: var(--text-primary);
 }
 
@@ -117,16 +131,28 @@
   font-weight: 500;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.25rem;
   flex-wrap: wrap;
+  font-size: 0.7rem;
 }
 
 .gold-badge {
   background: var(--accent-yellow);
   color: #000;
-  padding: 0.2rem 0.5rem;
-  border-radius: 12px;
-  font-size: 0.75rem;
+  padding: 0.1rem 0.3rem;
+  border-radius: 6px;
+  font-size: 0.55rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.silver-badge {
+  background: #c0c0c0;
+  color: #000;
+  padding: 0.1rem 0.3rem;
+  border-radius: 6px;
+  font-size: 0.55rem;
   font-weight: 700;
   white-space: nowrap;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
@@ -137,6 +163,7 @@
   text-align: right;
   font-weight: 600;
   font-family: "Courier New", monospace;
+  font-size: 0.7rem;
 }
 
 .price-buy {
@@ -148,7 +175,7 @@
 }
 
 .table-footer {
-  padding: 0.8rem 1.5rem;
+  padding: 0.5rem 0.8rem;
   background: rgba(71, 85, 105, 0.3);
   border-top: 1px solid var(--border-color);
   text-align: center;
@@ -157,6 +184,7 @@
 .table-footer small {
   color: var(--text-secondary);
   font-style: italic;
+  font-size: 0.65rem;
 }
 
 /* Scrollbar tùy chỉnh cho khu vực cuộn bảng - Dark Mode */
