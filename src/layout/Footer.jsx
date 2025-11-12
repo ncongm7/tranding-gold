@@ -1,18 +1,20 @@
-import React from 'react';
-import './Footer.css';
+import React from "react";
+import "./Footer.css";
 
 const Footer = () => {
   return (
     <footer className="footer">
       <div className="footer-content">
         <div className="footer-section">
-          <h3>ThinkDiff</h3>
-          <p className="company-tagline">Công nghệ thông tin sáng tạo</p>
+          <h3>AI ANALYSIS</h3>
+          <p className="company-tagline">
+            Sử dụng AI để phân tích biến động giá vàng
+          </p>
         </div>
 
         <div className="footer-section">
           <h4>Liên hệ</h4>
-          <p>📍 Địa chỉ: Số 30 Đường Louis 7, Louis city, Hà Nội, Vietnam</p>
+
           <p>📧 Email: contact@thinkdiff.us</p>
           <p>🌐 Website: thinkdiff.us</p>
         </div>
