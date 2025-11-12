@@ -1,0 +1,207 @@
+/* Dark Mode PriceTable Card */
+.price-table-card {
+  background: var(--card-background);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--border-color);
+}
+
+.price-table-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(250, 204, 21, 0.2);
+  border-color: var(--accent-yellow);
+}
+
+.table-header {
+  background: var(--card-background);
+  border-bottom: 2px solid var(--accent-yellow);
+  color: var(--text-primary);
+  padding: 1.2rem 1.5rem;
+  text-align: center;
+}
+
+.vendor-name {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--accent-yellow);
+}
+
+.update-time {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  opacity: 0.95;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.table-wrapper {
+  /* Hiển thị tối đa ~5 dòng rồi cho phép cuộn để xem thêm */
+  overflow-x: hidden;
+  overflow-y: auto;
+  flex: 1;
+  max-height: 320px;
+  scroll-behavior: smooth;
+  background: var(--card-background);
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.price-table thead {
+  background: rgba(71, 85, 105, 0.5);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.price-table th {
+  padding: 1rem 0.8rem;
+  text-align: left;
+  font-weight: 700;
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--border-color);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.col-product {
+  width: 50%;
+}
+
+.col-price {
+  width: 25%;
+  text-align: right !important;
+}
+
+.price-table tbody tr {
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.2s ease;
+}
+
+.price-table tbody tr:hover {
+  background-color: rgba(71, 85, 105, 0.3);
+}
+
+/* QUAN TRỌNG: Highlight màu vàng cho dòng có purity = "9999" */
+.price-table tbody tr.highlight-9999 {
+  background-color: var(--accent-yellow-background) !important;
+  font-weight: 600;
+}
+
+.price-table tbody tr.highlight-9999:hover {
+  background-color: rgba(66, 52, 12, 0.8) !important;
+}
+
+.price-table tbody tr.highlight-9999 td {
+  color: var(--accent-yellow) !important;
+}
+
+.price-table td {
+  padding: 0.9rem 0.8rem;
+  color: var(--text-primary);
+}
+
+.product-name {
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.gold-badge {
+  background: var(--accent-yellow);
+  color: #000;
+  padding: 0.2rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.price-buy,
+.price-sell {
+  text-align: right;
+  font-weight: 600;
+  font-family: "Courier New", monospace;
+}
+
+.price-buy {
+  color: #34d399;
+}
+
+.price-sell {
+  color: #f87171;
+}
+
+.table-footer {
+  padding: 0.8rem 1.5rem;
+  background: rgba(71, 85, 105, 0.3);
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.table-footer small {
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* Scrollbar tùy chỉnh cho khu vực cuộn bảng - Dark Mode */
+.table-wrapper::-webkit-scrollbar {
+  width: 8px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+  background: rgba(30, 41, 59, 0.5);
+  border-radius: 4px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+  background: var(--accent-yellow);
+  border-radius: 4px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #fde047;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .price-table-card {
+    font-size: 0.9rem;
+  }
+
+  .vendor-name {
+    font-size: 1.2rem;
+  }
+
+  .price-table th,
+  .price-table td {
+    padding: 0.7rem 0.5rem;
+  }
+
+  .price-table th {
+    font-size: 0.75rem;
+  }
+
+  .product-name {
+    font-size: 0.85rem;
+  }
+
+  .gold-badge {
+    font-size: 0.7rem;
+  }
+}
