@@ -17,7 +17,11 @@ const Footer = () => {
 
           <p>
             Zalo:{" "}
-            <a href="https://zalo.me/g/vyxxfp724" target="_blank" rel="noopener noreferrer">
+            <a
+              href="https://zalo.me/g/vyxxfp724"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Nhóm zalo liên hệ
             </a>
           </p>
@@ -28,15 +32,13 @@ const Footer = () => {
           <p className="disclaimer">
             Thông tin giá vàng được hiển thị trên trang web này chỉ mang tính
             chất tham khảo. Vui lòng liên hệ trực tiếp với các nhà cung cấp để
-            có thông tin chính xác và cập nhật nhất. ThinkDiff không chịu trách
-            nhiệm về bất kỳ sai sót hoặc thiệt hại nào phát sinh từ việc sử dụng
-            thông tin này.
+            có thông tin chính xác và cập nhật nhất.
           </p>
         </div>
       </div>
 
       <div className="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} ThinkDiff. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} All rights reserved.</p>
       </div>
     </footer>
   );

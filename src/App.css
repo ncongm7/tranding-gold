@@ -51,6 +51,48 @@
   font-weight: 500;
 }
 
+.loading-progress {
+  font-size: 1rem !important;
+  color: var(--accent-yellow) !important;
+  font-weight: 600 !important;
+}
+
+/* Loading Banner - Hiển thị khi đang load thêm vendors */
+.loading-banner {
+  background: rgba(250, 204, 21, 0.1);
+  border: 1px solid var(--accent-yellow);
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  margin: 1rem 0;
+  text-align: center;
+  color: var(--accent-yellow);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.spinner-small {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(250, 204, 21, 0.3);
+  border-top: 2px solid var(--accent-yellow);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
 /* Error State */
 .error-container {
   display: flex;

@@ -2,11 +2,15 @@ import React from "react";
 import "./FilterBar.css";
 
 // Thanh công cụ lọc/sắp xếp chuyên nghiệp
-// Props: filterOptions { type: 'gold'|'silver', sortBy: 'buyPrice'|'sellPrice'|'reputation'|null, sortOrder: 'asc'|'desc' }
-// onFilterChange(next)
-const FilterBar = ({ filterOptions, onFilterChange }) => {
+// Props: filterOptions { type: 'gold'|'silver', sortBy: 'buyPrice'|'sellPrice'|'reputation'|'spread'|null, sortOrder: 'asc'|'desc', country: 'all'|... }
+// onFilterChange(next), availableCountries: string[]
+const FilterBar = ({ filterOptions, onFilterChange, availableCountries }) => {
   const setType = (type) => {
     onFilterChange({ ...filterOptions, type });
+  };
+
+  const setCountry = (country) => {
+    onFilterChange({ ...filterOptions, country });
   };
 
   const onChangeBuy = (order) => {
@@ -44,12 +48,25 @@ const FilterBar = ({ filterOptions, onFilterChange }) => {
       sortOrder: "desc",
     });
   };
+  //chenh lệnh spread (giá bán giá mua )
+
+  const onChangeSpread = (order) => {
+    if (!order) {
+      if (filterOptions.sortBy === "spread") {
+        onFilterChange({ ...filterOptions, sortBy: null, sortOrder: "desc" });
+      }
+      return;
+    }
+    onFilterChange({ ...filterOptions, sortBy: "spread", sortOrder: order });
+  };
 
   const buyValue =
     filterOptions.sortBy === "buyPrice" ? filterOptions.sortOrder : "";
   const sellValue =
     filterOptions.sortBy === "sellPrice" ? filterOptions.sortOrder : "";
   const repValue = filterOptions.sortBy === "reputation" ? "desc" : "";
+  const spreadValue =
+    filterOptions.sortBy === "spread" ? filterOptions.sortOrder : "";
 
   return (
     <div className="filter-bar">
@@ -83,8 +100,8 @@ const FilterBar = ({ filterOptions, onFilterChange }) => {
                 value={buyValue}
                 onChange={(e) => onChangeBuy(e.target.value)}
               >
-                <option value="">Không sắp xếp</option>
-                <option value="desc">Cao đến Thấp</option>
+                <option value="">Tất cả</option>
+                <option value="desc">Cao xuống Thấp</option>
                 <option value="asc">Thấp đến Cao</option>
               </select>
             </label>
@@ -95,8 +112,8 @@ const FilterBar = ({ filterOptions, onFilterChange }) => {
                 value={sellValue}
                 onChange={(e) => onChangeSell(e.target.value)}
               >
-                <option value="">Không sắp xếp</option>
-                <option value="desc">Cao đến Thấp</option>
+                <option value="">Tất cả</option>
+                <option value="desc">Cao xuống Thấp</option>
                 <option value="asc">Thấp đến Cao</option>
               </select>
             </label>
@@ -107,8 +124,36 @@ const FilterBar = ({ filterOptions, onFilterChange }) => {
                 value={repValue}
                 onChange={(e) => onChangeReputation(e.target.value)}
               >
-                <option value="">Không sắp xếp</option>
-                <option value="desc">Cao đến Thấp</option>
+                <option value="">Tất cả</option>
+                <option value="desc">Uy Tín Nhất</option>
+              </select>
+            </label>
+
+            <label className="pill-select">
+              <span className="label">Chênh lệch giá</span>
+              <select
+                value={spreadValue}
+                onChange={(e) => onChangeSpread(e.target.value)}
+              >
+                <option value="">Tất cả</option>
+                <option value="desc">Cao nhất</option>
+                <option value="asc">Thấp nhất</option>
+              </select>
+            </label>
+
+            <label className="pill-select">
+              <span className="label">Quốc gia</span>
+              <select
+                value={filterOptions.country || "all"}
+                onChange={(e) => setCountry(e.target.value)}
+              >
+                <option value="all">Tất cả</option>
+                {availableCountries &&
+                  availableCountries.map((country) => (
+                    <option key={country} value={country}>
+                      {country}
+                    </option>
+                  ))}
               </select>
             </label>
           </div>

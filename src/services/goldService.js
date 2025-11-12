@@ -15,6 +15,11 @@ const API_ENDPOINTS = [
   "https://api_gold.thinkdiff.us/lamngocthanh",
   "https://api_gold.thinkdiff.us/teokimtruc",
   "https://api_gold.thinkdiff.us/sjc_com_vn",
+  "https://api_gold.thinkdiff.us/goldavenue",
+  "https://api_gold.thinkdiff.us/suissegold",
+  "https://api_gold.thinkdiff.us/igold_silver",
+  "https://api_gold.thinkdiff.us/kanzjewels",
+  "https://api_gold.thinkdiff.us/gvs_trading",
 ];
 
 /**
@@ -28,56 +33,10 @@ export const formatPrice = (amount) => {
 };
 
 /**
- * Lấy tên nhà cung cấp từ site URL
- * @param {string} site - URL site
- * @returns {string} - Tên hiển thị của nhà cung cấp
- */
-const getVendorName = (site) => {
-  const vendorMap = {
-    "btmc.vn": "Bảo Tín Minh Châu",
-    ngoctham: "Ngọc Thẩm",
-    vangphutai: "Vàng Phú Tài",
-    "pnj.io": "PNJ",
-    ancarat: "An Carat",
-    kimhoancamau: "Kim Hoàn Cà Mau",
-    kimchau: "Kim Châu",
-    sinhdien: "Sinh Diễn",
-    vangchienminh: "Vàng Chiến Minh",
-    kimnganphuc: "Kim Ngân Phúc",
-    baotinlanvy: "Bảo Tín Lan Vy",
-    lamngocthanh: "Lâm Ngọc Thành",
-    teokimtruc: "Teo Kim Trúc",
-    sjc: "SJC",
-  };
-
-  // Tìm key phù hợp trong vendorMap
-  for (const [key, value] of Object.entries(vendorMap)) {
-    if (site.includes(key)) {
-      return value;
-    }
-  }
-
-  return site; // Fallback về site name nếu không tìm thấy
-};
-
-/**
  * Gọi một API endpoint
  * @param {string} url - URL của API
  * @returns {Promise} - Promise chứa dữ liệu hoặc lỗi
  */
-// Fallback điểm uy tín theo nhà cung cấp (nếu API không trả về do_uy_tin)
-const inferVendorTrust = (siteOrName = "") => {
-  const s = (siteOrName || "").toLowerCase();
-  // Bạn có thể tinh chỉnh các giá trị này theo thực tế
-  if (s.includes("pnj")) return 5;
-  if (s.includes("btmc") || s.includes("bao tin minh chau")) return 5;
-  if (s.includes("sjc")) return 5;
-  if (s.includes("ngoc tham") || s.includes("ngoctham")) return 4;
-  if (s.includes("ancarat")) return 4;
-  if (s.includes("vang phu tai") || s.includes("phutai")) return 4;
-  // Mặc định nếu không khớp
-  return 3;
-};
 
 const fetchSingleAPI = async (url) => {
   try {
@@ -91,12 +50,14 @@ const fetchSingleAPI = async (url) => {
     if (data.status === "success" && data.data && data.data.data) {
       const priceData = data.data.data;
       const site = priceData.site || data.data.site;
-      const name = getVendorName(site);
+
+      // name, do_uy_tin và quoc_gia nằm ở root level của response
+      const name = data.name || site;
       const do_uy_tin =
-        typeof priceData.do_uy_tin !== "undefined" &&
-        priceData.do_uy_tin !== null
-          ? priceData.do_uy_tin
-          : inferVendorTrust(site || name);
+        typeof data.do_uy_tin !== "undefined" && data.do_uy_tin !== null
+          ? data.do_uy_tin
+          : undefined;
+      const quoc_gia = data.quoc_gia || "Vietnam"; // Default Vietnam
 
       return {
         site,
@@ -105,6 +66,7 @@ const fetchSingleAPI = async (url) => {
         items: priceData.items || [],
         timestamp: priceData.site_timestamp || priceData.time_date_get,
         do_uy_tin,
+        quoc_gia,
       };
     }
 
@@ -146,6 +108,60 @@ export const fetchAllGoldPrices = async () => {
     return successfulData;
   } catch (error) {
     console.error("Error in fetchAllGoldPrices:", error);
+    throw error;
+  }
+};
+
+/**
+ * Gọi API song song và emit từng vendor ngay khi hoàn thành (incremental loading)
+ * Cải thiện UX: hiển thị vendor nhanh nhất trước, không đợi tất cả
+ * @param {(vendor: object, loaded: number, total: number) => void} onVendorLoaded - Callback khi một vendor hoàn thành
+ * @returns {Promise<Array>} - Mảng chứa dữ liệu từ tất cả các API thành công
+ */
+export const fetchGoldPricesIncremental = async (onVendorLoaded) => {
+  const total = API_ENDPOINTS.length;
+  let loaded = 0;
+  const successfulData = [];
+
+  try {
+    // Tạo array các promise với callback khi complete
+    const promises = API_ENDPOINTS.map((url) =>
+      fetchSingleAPI(url)
+        .then((vendor) => {
+          loaded++;
+          successfulData.push(vendor);
+          // Emit vendor ngay khi xong
+          if (onVendorLoaded) {
+            try {
+              onVendorLoaded(vendor, loaded, total);
+            } catch (callbackError) {
+              console.warn("Callback error in onVendorLoaded:", callbackError);
+            }
+          }
+          return { status: "fulfilled", value: vendor };
+        })
+        .catch((error) => {
+          loaded++;
+          console.error(`Failed to fetch ${url}:`, error);
+          return { status: "rejected", reason: error, url };
+        })
+    );
+
+    // Đợi tất cả hoàn thành
+    const results = await Promise.all(promises);
+
+    // Log các API thất bại
+    const failedCalls = results
+      .filter((r) => r.status === "rejected")
+      .map((r) => ({ url: r.url, reason: r.reason }));
+
+    if (failedCalls.length > 0) {
+      console.warn("Some API calls failed (incremental):", failedCalls);
+    }
+
+    return successfulData;
+  } catch (error) {
+    console.error("Error in fetchGoldPricesIncremental:", error);
     throw error;
   }
 };

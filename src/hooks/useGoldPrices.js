@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  fetchAllGoldPrices,
+  fetchGoldPricesIncremental,
   getLatestUpdateTime,
 } from "../services/goldService";
 
@@ -9,28 +9,71 @@ export const useGoldPrices = (filterOptions) => {
   const [allPrices, setAllPrices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [loadingProgress, setLoadingProgress] = useState({
+    loaded: 0,
+    total: 0,
+  });
 
   useEffect(() => {
+    let cancelled = false;
+
     const loadGoldPrices = async () => {
       try {
         setLoading(true);
-        const data = await fetchAllGoldPrices();
-        setAllPrices(data);
+        setAllPrices([]);
         setError(null);
+        setLoadingProgress({ loaded: 0, total: 20 }); // 20 APIs
+
+        // Incremental loading: hiển thị vendor ngay khi xong
+        await fetchGoldPricesIncremental((vendor, loaded, total) => {
+          if (cancelled) return;
+
+          // Cập nhật progress
+          setLoadingProgress({ loaded, total });
+
+          // Thêm vendor vào danh sách (tránh duplicate)
+          setAllPrices((prev) => {
+            const key = vendor.site || vendor.name;
+            const exists = prev.find((v) => (v.site || v.name) === key);
+            if (exists) return prev;
+            return [...prev, vendor];
+          });
+        });
+
+        if (!cancelled) {
+          setError(null);
+        }
       } catch (err) {
-        console.error("Error loading gold prices:", err);
-        setError("Không thể tải dữ liệu giá vàng. Vui lòng thử lại sau.");
+        if (!cancelled) {
+          console.error("Error loading gold prices:", err);
+          setError("Không thể tải dữ liệu giá vàng. Vui lòng thử lại sau.");
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     };
+
     loadGoldPrices();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   // Lọc + Sắp xếp theo reference item (9999 cho vàng, 1KG_BAC_999 cho bạc)
   const displayedPrices = useMemo(() => {
-    // 1) Lọc theo loại
-    const filtered = allPrices
+    // 1) Lọc theo quốc gia
+    let countryFiltered = allPrices;
+    if (filterOptions.country && filterOptions.country !== "all") {
+      countryFiltered = allPrices.filter(
+        (vendor) => vendor.quoc_gia === filterOptions.country
+      );
+    }
+
+    // 2) Lọc theo loại (vàng/bạc)
+    const filtered = countryFiltered
       .map((vendor) => ({
         ...vendor,
         items: vendor.items.filter((item) => {
@@ -57,8 +100,23 @@ export const useGoldPrices = (filterOptions) => {
       if (filterOptions.sortBy === "reputation") {
         const ar = Number(a.do_uy_tin ?? 0);
         const br = Number(b.do_uy_tin ?? 0);
-        // Reputation cố định desc (Cao -> Thấp)
-        return br - ar;
+        //do uy tin
+        return ar - br;
+      }
+
+      // Sắp xếp theo chênh lệch giá (spread = sell - buy)
+      if (filterOptions.sortBy === "spread") {
+        const aRef = getReferenceItem(a);
+        const bRef = getReferenceItem(b);
+
+        if (!aRef && !bRef) return 0;
+        if (!aRef) return 1;
+        if (!bRef) return -1;
+
+        const aSpread = (aRef.sell ?? 0) - (aRef.buy ?? 0);
+        const bSpread = (bRef.sell ?? 0) - (bRef.buy ?? 0);
+
+        return (aSpread - bSpread) * sign;
       }
 
       const aRef = getReferenceItem(a);
@@ -84,5 +142,23 @@ export const useGoldPrices = (filterOptions) => {
     [allPrices]
   );
 
-  return { loading, error, displayedPrices, lastUpdated };
+  // Danh sách quốc gia có trong dữ liệu (để hiển thị trong filter)
+  const availableCountries = useMemo(() => {
+    const countries = new Set();
+    allPrices.forEach((vendor) => {
+      if (vendor.quoc_gia) {
+        countries.add(vendor.quoc_gia);
+      }
+    });
+    return Array.from(countries).sort();
+  }, [allPrices]);
+
+  return {
+    loading,
+    error,
+    displayedPrices,
+    lastUpdated,
+    loadingProgress,
+    availableCountries,
+  };
 };

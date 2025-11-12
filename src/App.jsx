@@ -11,11 +11,18 @@ function App() {
   // Bộ lọc/sắp xếp nâng cao
   const [filterOptions, setFilterOptions] = useState({
     type: "gold", // 'gold' | 'silver'
-    sortBy: null, // 'buyPrice' | 'sellPrice' | 'reputation' | null
+    sortBy: null, // 'buyPrice' | 'sellPrice' | 'reputation' | 'spread' | null
     sortOrder: "desc", // 'asc' | 'desc'
+    country: "all", // 'all' | 'Vietnam' | 'Thailand' | ...
   });
-  const { loading, error, displayedPrices, lastUpdated } =
-    useGoldPrices(filterOptions);
+  const {
+    loading,
+    error,
+    displayedPrices,
+    lastUpdated,
+    loadingProgress,
+    availableCountries,
+  } = useGoldPrices(filterOptions);
 
   const handleFilterChange = (next) => setFilterOptions(next);
   return (
@@ -30,6 +37,8 @@ function App() {
             displayedPrices={displayedPrices}
             filterOptions={filterOptions}
             onFilterChange={handleFilterChange}
+            loadingProgress={loadingProgress}
+            availableCountries={availableCountries}
           />
         </div>
       </main>
