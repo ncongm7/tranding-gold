@@ -14,6 +14,7 @@ const API_ENDPOINTS = [
   "https://api_gold.thinkdiff.us/ancarat_giavang",
   "https://api_gold.thinkdiff.us/lamngocthanh",
   "https://api_gold.thinkdiff.us/teokimtruc",
+  "https://api_gold.thinkdiff.us/sjc_com_vn",
 ];
 
 /**
@@ -64,6 +65,20 @@ const getVendorName = (site) => {
  * @param {string} url - URL của API
  * @returns {Promise} - Promise chứa dữ liệu hoặc lỗi
  */
+// Fallback điểm uy tín theo nhà cung cấp (nếu API không trả về do_uy_tin)
+const inferVendorTrust = (siteOrName = "") => {
+  const s = (siteOrName || "").toLowerCase();
+  // Bạn có thể tinh chỉnh các giá trị này theo thực tế
+  if (s.includes("pnj")) return 5;
+  if (s.includes("btmc") || s.includes("bao tin minh chau")) return 5;
+  if (s.includes("sjc")) return 5;
+  if (s.includes("ngoc tham") || s.includes("ngoctham")) return 4;
+  if (s.includes("ancarat")) return 4;
+  if (s.includes("vang phu tai") || s.includes("phutai")) return 4;
+  // Mặc định nếu không khớp
+  return 3;
+};
+
 const fetchSingleAPI = async (url) => {
   try {
     const response = await fetch(url);
@@ -75,12 +90,21 @@ const fetchSingleAPI = async (url) => {
     // Kiểm tra cấu trúc dữ liệu
     if (data.status === "success" && data.data && data.data.data) {
       const priceData = data.data.data;
+      const site = priceData.site || data.data.site;
+      const name = getVendorName(site);
+      const do_uy_tin =
+        typeof priceData.do_uy_tin !== "undefined" &&
+        priceData.do_uy_tin !== null
+          ? priceData.do_uy_tin
+          : inferVendorTrust(site || name);
+
       return {
-        site: priceData.site || data.data.site,
-        name: getVendorName(priceData.site || data.data.site),
+        site,
+        name,
         fetched_at: priceData.fetched_at || priceData.time_date_get,
         items: priceData.items || [],
         timestamp: priceData.site_timestamp || priceData.time_date_get,
+        do_uy_tin,
       };
     }
 

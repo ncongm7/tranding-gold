@@ -16,10 +16,10 @@ const Header = ({ lastUpdated }) => {
             className="zalo-btn"
             title="Tham gia Zalo Group"
           >
-            <svg className="zalo-icon" viewBox="0 0 48 48" fill="currentColor">
+            {/* <svg className="zalo-icon" viewBox="0 0 48 48" fill="currentColor">
               <path d="M24 4C12.95 4 4 12.95 4 24c0 8.85 5.76 16.36 13.74 18.96v-13.4h-4.13v-5.56h4.13v-4.24c0-4.08 2.43-6.33 6.15-6.33 1.78 0 3.64.32 3.64.32v4h-2.05c-2.02 0-2.65 1.25-2.65 2.54v3.05h4.51l-.72 5.56h-3.79v13.4C38.24 40.36 44 32.85 44 24c0-11.05-8.95-20-20-20z" />
-            </svg>
-            <span className="zalo-text">Zalo Group</span>
+            </svg> */}
+            <span className="zalo-text">Nhóm zalo liên hệ</span>
           </a>
           {lastUpdated && (
             <div className="update-info">

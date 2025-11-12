@@ -1,63 +1,116 @@
 /* Dark Mode FilterBar */
 
+/* Toolbar nâng cấp */
 .filter-bar {
   background: var(--card-background);
-  padding: 0.7rem 1.2rem;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-  margin-bottom: 0.7rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 14px;
   border: 1px solid var(--border-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  margin-bottom: 0.9rem;
   display: flex;
   justify-content: center;
-  align-items: center;
 }
 
 .filter-container {
   width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  max-width: 1200px;
 }
 
-.filter-label {
+.toolbar {
   display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
   align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  font-size: 1.05rem;
-  justify-content: center;
+  justify-content: space-between;
 }
-.type-tabs {
+
+/* Type pill group */
+.pill-group {
   display: flex;
   gap: 0.5rem;
-  margin: 0.2rem 0 0 0;
-  justify-content: center;
 }
-.type-tabs button {
+.pill-btn {
   background: var(--background-dark);
   color: var(--text-primary);
   border: 1.5px solid var(--border-color);
-  border-radius: 6px;
-  padding: 0.45rem 1.1rem;
+  border-radius: 50px;
+  padding: 0.55rem 1.2rem;
   font-weight: 600;
   cursor: pointer;
-  font-size: 1rem;
-  transition: background 0.2s, color 0.2s, border 0.2s;
+  font-size: 0.95rem;
+  transition: all 0.22s ease;
 }
-.type-tabs button.active,
-.type-tabs button:hover {
+.pill-btn.active,
+.pill-btn:hover {
   background: var(--accent-yellow);
   color: #222;
   border-color: var(--accent-yellow);
 }
 
-.filter-icon {
-  font-size: 1.3rem;
+/* Select dropdowns styled as pills */
+.pill-selects {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
+.pill-select {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background: var(--background-dark);
+  padding: 0.55rem 0.9rem;
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  min-width: 170px;
+}
+.pill-select .label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+.pill-select select {
+  background: transparent;
+  color: var(--text-primary);
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+}
+.pill-select select option {
+  background: var(--background-dark);
+  color: var(--text-primary);
+}
+.pill-select:hover {
+  border-color: var(--accent-yellow);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pill-selects {
+    width: 100%;
+  }
+  .pill-select {
+    flex: 1;
+  }
+}
+@media (max-width: 560px) {
+  .pill-group {
+    justify-content: center;
+  }
+  .pill-selects {
+    justify-content: center;
+  }
+}
+
+/* Legacy styles below retained only if referenced elsewhere */
 
 .filter-dropdown {
   position: relative;

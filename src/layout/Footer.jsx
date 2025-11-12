@@ -15,8 +15,12 @@ const Footer = () => {
         <div className="footer-section">
           <h4>Liên hệ</h4>
 
-          <p>📧 Email: contact@thinkdiff.us</p>
-          <p>🌐 Website: thinkdiff.us</p>
+          <p>
+            Zalo:{" "}
+            <a href="https://zalo.me/g/vyxxfp724" target="_blank" rel="noopener noreferrer">
+              Nhóm zalo liên hệ
+            </a>
+          </p>
         </div>
 
         <div className="footer-section">

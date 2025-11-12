@@ -1,0 +1,56 @@
+import React from "react";
+import FilterBar from "./FilterBar";
+import PriceTable from "./PriceTable";
+
+// Presentational component: không chứa logic nghiệp vụ
+// Props: loading, error, displayedPrices, filterOptions, onFilterChange
+const GoldPriceDashboard = ({
+  loading,
+  error,
+  displayedPrices,
+  filterOptions,
+  onFilterChange,
+}) => {
+  if (loading) {
+    return (
+      <div className="loading-container">
+        <div className="spinner"></div>
+        <p>Đang tải dữ liệu giá vàng...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="error-container">
+        <p className="error-message">⚠️ {error}</p>
+        <button className="retry-btn" onClick={() => window.location.reload()}>
+          Thử lại
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <FilterBar
+        filterOptions={filterOptions}
+        onFilterChange={onFilterChange}
+      />
+
+      {displayedPrices.length === 0 ? (
+        <div className="no-data">
+          <p>Không có dữ liệu để hiển thị</p>
+        </div>
+      ) : (
+        <div className="price-grid">
+          {displayedPrices.map((priceData, index) => (
+            <PriceTable key={index} vendorData={priceData} />
+          ))}
+        </div>
+      )}
+    </>
+  );
+};
+
+export default GoldPriceDashboard;
