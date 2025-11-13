@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { fetchFearIndex, filterByDays } from "../../services/analysisService";
 import GaugeChart from "./GaugeChart";
+import AnimatedGaugeChart from "./AnimatedGaugeChart";
 import FearGreedChart from "./FearGreedChart";
 import "./FearGreedIndex.css";
 
@@ -102,7 +103,7 @@ const FearGreedIndex = () => {
   return (
     <div className="fear-greed-section">
       <div className="section-header">
-        <h2 className="section-title">📊 PHÂN TÍCH TÂM LÝ THỊ TRƯỜNG</h2>
+        <h2 className="section-title">📊 jmbullion</h2>
         <p className="section-subtitle">
           Chỉ số Fear & Greed - Đo lường tâm lý nhà đầu tư
         </p>
@@ -113,7 +114,7 @@ const FearGreedIndex = () => {
         <div className="overview-section">
           <div className="main-gauge">
             <h3 className="gauge-title">Chỉ số Hiện tại</h3>
-            <GaugeChart value={latestIndex.chiso} size="large" />
+            <AnimatedGaugeChart value={latestIndex.chiso} />
             <div className="gauge-date">Cập nhật: {latestIndex.id_time}</div>
           </div>
 

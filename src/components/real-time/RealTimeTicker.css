@@ -1,0 +1,207 @@
+/* Real-Time Ticker - Thanh hiển thị giá real-time */
+
+.real-time-ticker {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  border-bottom: 2px solid var(--accent-yellow);
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.real-time-ticker.connecting {
+  justify-content: center;
+}
+
+/* Trạng thái kết nối */
+.ticker-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  padding: 0.3rem 0.6rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.ticker-status.connected {
+  color: #22c55e;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Container cuộn */
+.ticker-scroll {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-yellow) transparent;
+}
+
+.ticker-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.ticker-scroll::-webkit-scrollbar-thumb {
+  background: var(--accent-yellow);
+  border-radius: 2px;
+}
+
+.ticker-content {
+  display: flex;
+  gap: 2rem;
+  padding: 0.25rem 0;
+}
+
+/* Nhóm giá (VÀNG, BẠC, TỶ GIÁ) */
+.ticker-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-right: 2rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ticker-group:last-child {
+  border-right: none;
+}
+
+.group-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent-yellow);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  padding: 0.2rem 0.5rem;
+  background: rgba(250, 204, 21, 0.1);
+  border-radius: 4px;
+}
+
+/* Item giá */
+.ticker-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.3rem 0.6rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  min-width: 120px;
+}
+
+.ticker-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+
+.item-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.item-prices {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.price-buy {
+  color: #22c55e;
+}
+
+.price-sell {
+  color: #ef4444;
+}
+
+.item-price {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Flash effects khi giá thay đổi */
+.ticker-item.flash-green {
+  animation: flashGreen 0.5s ease;
+}
+
+.ticker-item.flash-red {
+  animation: flashRed 0.5s ease;
+}
+
+@keyframes flashGreen {
+  0%,
+  100% {
+    background: rgba(255, 255, 255, 0.03);
+  }
+  50% {
+    background: rgba(34, 197, 94, 0.3);
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+  }
+}
+
+@keyframes flashRed {
+  0%,
+  100% {
+    background: rgba(255, 255, 255, 0.03);
+  }
+  50% {
+    background: rgba(239, 68, 68, 0.3);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .real-time-ticker {
+    padding: 0.4rem 0.8rem;
+  }
+
+  .ticker-content {
+    gap: 1rem;
+  }
+
+  .ticker-group {
+    gap: 0.6rem;
+    padding-right: 1rem;
+  }
+
+  .ticker-item {
+    min-width: 100px;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .item-label {
+    font-size: 0.6rem;
+  }
+
+  .item-prices {
+    font-size: 0.65rem;
+  }
+}

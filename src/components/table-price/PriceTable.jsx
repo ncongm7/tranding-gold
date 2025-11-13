@@ -1,5 +1,6 @@
 import React from "react";
-import { formatPrice } from "../../services/goldService";
+import { formatPrice, calculateSpread } from "../../services/goldService";
+import { getTrustColor } from "../../utils/trustHelper";
 import "./PriceTable.css";
 
 const PriceTable = ({ vendorData }) => {
@@ -19,7 +20,10 @@ const PriceTable = ({ vendorData }) => {
           </div>
           {vendorData.do_uy_tin !== undefined &&
             vendorData.do_uy_tin !== null && (
-              <p className="trust-badge">
+              <p
+                className="trust-badge"
+                style={{ color: getTrustColor(vendorData.do_uy_tin) }}
+              >
                 ⭐ Độ uy tín: {vendorData.do_uy_tin}
               </p>
             )}
@@ -75,7 +79,38 @@ const PriceTable = ({ vendorData }) => {
       </div>
 
       <div className="table-footer">
-        <small>Đơn vị: VNĐ/chỉ</small>
+        {(() => {
+          const gold9999 = vendorData.items.find(
+            (item) => item.purity === "9999"
+          );
+          const silver1kg = vendorData.items.find(
+            (item) => item.purity === "1KG_BAC_999"
+          );
+
+          const spread9999 = gold9999
+            ? calculateSpread(gold9999.sell, gold9999.buy)
+            : null;
+          const spreadSilver = silver1kg
+            ? calculateSpread(silver1kg.sell, silver1kg.buy)
+            : null;
+
+          return (
+            <div className="spread-info">
+              {spread9999 && (
+                <small className="spread-item">
+                  ⭐ Chênh lệch Vàng 9999:{" "}
+                  <strong>{formatPrice(spread9999)}</strong>
+                </small>
+              )}
+              {spreadSilver && (
+                <small className="spread-item">
+                  ⭐ Chênh lệch Bạc 1KG:{" "}
+                  <strong>{formatPrice(spreadSilver)}</strong>
+                </small>
+              )}
+            </div>
+          );
+        })()}
       </div>
     </div>
   );

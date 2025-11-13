@@ -2,8 +2,11 @@ import { useState } from "react";
 
 import Header from "./layout/Header";
 import Footer from "./layout/Footer";
+import RealTimeTicker from "./components/real-time/RealTimeTicker";
+import NewsNotification from "./components/real-time/NewsNotification";
 import GoldPriceDashboard from "./components/GoldPriceDashboard";
 import FearGreedIndex from "./components/fear-chart/FearGreedIndex";
+import CandlestickCharts from "./components/candlestick/CandlestickCharts";
 
 import { useGoldPrices } from "./hooks/useGoldPrices";
 import "./App.css";
@@ -30,6 +33,9 @@ function App() {
     <div className="app">
       <Header lastUpdated={lastUpdated} />
 
+      {/* Real-Time Ticker - Thanh giá real-time */}
+      <RealTimeTicker />
+
       <main className="main-content">
         <div className="container">
           <GoldPriceDashboard
@@ -44,10 +50,16 @@ function App() {
 
           {/* Fear & Greed Index Section - Đặt bên dưới bảng giá */}
           <FearGreedIndex />
+
+          {/* Candlestick Charts Section - Đặt bên dưới Fear & Greed */}
+          <CandlestickCharts />
         </div>
       </main>
 
       <Footer />
+
+      {/* News Notification - Thông báo tin tức real-time */}
+      <NewsNotification />
     </div>
   );
 }

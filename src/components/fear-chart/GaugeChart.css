@@ -12,6 +12,16 @@
   height: 200px;
 }
 
+/* Hover effect cho animated gauge */
+.gauge-chart.animated-gauge {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.gauge-chart.animated-gauge:hover {
+  transform: scale(1.05);
+}
+
 .gauge-small .gauge-chart {
   width: 100px;
   height: 100px;

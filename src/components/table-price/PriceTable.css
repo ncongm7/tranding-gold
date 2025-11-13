@@ -56,13 +56,13 @@
 .trust-badge {
   margin: 0;
   padding: 0.3rem 0.6rem;
-  background: rgba(52, 211, 153, 0.15);
-  color: #34d399;
+  background: rgba(255, 255, 255, 0.05);
   font-size: 0.7rem;
   font-weight: 700;
   border-radius: 6px;
   white-space: nowrap;
-  border: 1px solid #34d399;
+  border: 1px solid currentColor;
+  transition: all 0.3s ease;
 }
 
 .table-wrapper {
@@ -202,12 +202,33 @@
   background: rgba(71, 85, 105, 0.3);
   border-top: 1px solid var(--border-color);
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
 }
 
 .table-footer small {
   color: var(--text-secondary);
   font-style: italic;
   font-size: 0.65rem;
+}
+
+.spread-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.3rem;
+}
+
+.spread-item {
+  color: var(--accent-yellow);
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.spread-item strong {
+  color: #22c55e;
+  font-weight: 700;
 }
 
 /* Scrollbar tùy chỉnh cho khu vực cuộn bảng - Dark Mode */

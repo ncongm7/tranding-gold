@@ -24,7 +24,7 @@ const API_ENDPOINTS = [
   "https://api_gold.thinkdiff.us/suissegold",
   "https://api_gold.thinkdiff.us/igold_silver",
   "https://api_gold.thinkdiff.us/kanzjewels",
-  "https://api_gold.thinkdiff.us/gvs_trading"
+  "https://api_gold.thinkdiff.us/gvs_trading",
 ];
 
 /**
@@ -35,6 +35,17 @@ const API_ENDPOINTS = [
 export const formatPrice = (amount) => {
   if (!amount) return "N/A";
   return new Intl.NumberFormat("vi-VN").format(amount);
+};
+
+/**
+ * Tính chênh lệch giá (spread) giữa giá bán và giá mua
+ * @param {number} sellPrice - Giá bán
+ * @param {number} buyPrice - Giá mua
+ * @returns {number} - Chênh lệch (sell - buy)
+ */
+export const calculateSpread = (sellPrice, buyPrice) => {
+  if (!sellPrice || !buyPrice) return 0;
+  return sellPrice - buyPrice;
 };
 
 /**
