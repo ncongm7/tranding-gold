@@ -63,7 +63,7 @@ const NewsNotification = () => {
         </div>
       ),
       {
-        duration: 8000,
+        duration: 15000, // 15 giây
         position: "bottom-right",
       }
     );

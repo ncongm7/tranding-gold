@@ -46,12 +46,12 @@ export const getPhuQuyPrice = (data) => {
 
 export const getPnjPrice = (data) => {
   if (!data?.vsg_gold_table) return null;
-  return findItem(data.vsg_gold_table, "PNJ Hà Nội", "hanoi");
+  return findItem(data.vsg_gold_table, "PNJ Hà Nội", "saigon");
 };
 
 export const getDojiPrice = (data) => {
   if (!data?.vsg_gold_table) return null;
-  return findItem(data.vsg_gold_table, "Doji Hà Nội", "hanoi");
+  return findItem(data.vsg_gold_table, "Doji Hà Nội", "saigon");
 };
 
 /**
@@ -59,17 +59,20 @@ export const getDojiPrice = (data) => {
  */
 export const getPhuQuySilver = (data) => {
   if (!data?.silver_price) return null;
-  return data.silver_price.find((i) => i.name === "PHUQUY_1KG");
+  //   return data.silver_price.find((i) => i.name === "PHUQUY_1KG");
+  return findItem(data.silver_price, "PHUQUY_1KG", "hanoi");
 };
 
 export const getAncaratSilver = (data) => {
   if (!data?.silver_price) return null;
-  return data.silver_price.find((i) => i.name === "ANCARAT_1KG");
+  //   return data.silver_price.find((i) => i.name === "ANCARAT_1KG");
+  return findItem(data.silver_price, "ANCARAT_1KG", "hanoi");
 };
 
 export const getGoldenFundSilver = (data) => {
   if (!data?.silver_price) return null;
-  return data.silver_price.find((i) => i.name === "GOLDENFUND_1KG");
+  //   return data.silver_price.find((i) => i.name === "GOLDENFUND_1KG");
+  return findItem(data.silver_price, "GOLDENFUND_1KG", "hanoi");
 };
 
 /**
@@ -77,7 +80,8 @@ export const getGoldenFundSilver = (data) => {
  */
 export const getUsdRate = (data) => {
   if (!data?.currencyNationWide) return null;
-  return data.currencyNationWide.find((i) => i.name === "USD");
+  //   return data.currencyNationWide.find((i) => i.name === "USD");
+  return findItem(data.currencyNationWide, "USD", "hanoi");
 };
 
 /**
@@ -93,7 +97,7 @@ export const calculateSjcConversion = (data) => {
   const converted = sjc.buy * 1.20565303 * usd.buy;
   return {
     buy: Math.round(converted),
-    sell: Math.round(converted), // Giả sử sell cũng dùng công thức tương tự
+    sell: Math.round(converted),
   };
 };
 

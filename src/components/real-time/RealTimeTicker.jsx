@@ -86,7 +86,7 @@ const RealTimeTicker = () => {
           <div className="ticker-group">
             <span className="group-label">VÀNG</span>
 
-            <TickerItem
+            {/* <TickerItem
               label="SJC TQ"
               data={prices.sjc}
               prevData={prevPrices.sjc}
@@ -95,7 +95,7 @@ const RealTimeTicker = () => {
               label="SJC Quy đổi"
               data={prices.sjcConverted}
               prevData={prevPrices.sjcConverted}
-            />
+            /> */}
             <TickerItem
               label="SJC TD"
               data={prices.sjcTd}

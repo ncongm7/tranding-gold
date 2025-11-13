@@ -1,7 +1,17 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Header.css";
+import NotificationBell from "../components/notification/NotificationBell";
 
 const Header = ({ lastUpdated }) => {
+  const [selectedNews, setSelectedNews] = useState(null);
+
+  const handleNewsClick = (newsItem) => {
+    setSelectedNews(newsItem);
+  };
+
+  const closeModal = () => {
+    setSelectedNews(null);
+  };
   return (
     <header className="header">
       <div className="header-content">
@@ -9,6 +19,7 @@ const Header = ({ lastUpdated }) => {
           <h1 className="site-title">Bảng Giá Vàng Trực Tuyến</h1>
         </div>
         <div className="header-right">
+          <NotificationBell onNewsClick={handleNewsClick} />
           <a
             href="https://zalo.me/g/vyxxfp724"
             target="_blank"
@@ -35,6 +46,30 @@ const Header = ({ lastUpdated }) => {
           )}
         </div>
       </div>
+
+      {/* Modal hiển thị chi tiết tin tức */}
+      {selectedNews && (
+        <div className="news-modal-overlay" onClick={closeModal}>
+          <div
+            className="news-modal-content"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button className="news-modal-close" onClick={closeModal}>
+              ✕
+            </button>
+            <h2 className="news-modal-title">{selectedNews.title}</h2>
+            <div
+              className="news-modal-body"
+              dangerouslySetInnerHTML={{ __html: selectedNews.content }}
+            />
+            <div className="news-modal-footer">
+              <small>
+                {new Date(selectedNews.created_at).toLocaleString("vi-VN")}
+              </small>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 };
