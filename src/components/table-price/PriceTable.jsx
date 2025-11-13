@@ -1,5 +1,5 @@
 import React from "react";
-import { formatPrice } from "../services/goldService";
+import { formatPrice } from "../../services/goldService";
 import "./PriceTable.css";
 
 const PriceTable = ({ vendorData }) => {

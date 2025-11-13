@@ -20,6 +20,11 @@ const API_ENDPOINTS = [
   "https://api_gold.thinkdiff.us/igold_silver",
   "https://api_gold.thinkdiff.us/kanzjewels",
   "https://api_gold.thinkdiff.us/gvs_trading",
+  "https://api_gold.thinkdiff.us/goldavenue",
+  "https://api_gold.thinkdiff.us/suissegold",
+  "https://api_gold.thinkdiff.us/igold_silver",
+  "https://api_gold.thinkdiff.us/kanzjewels",
+  "https://api_gold.thinkdiff.us/gvs_trading"
 ];
 
 /**

@@ -3,6 +3,7 @@ import { useState } from "react";
 import Header from "./layout/Header";
 import Footer from "./layout/Footer";
 import GoldPriceDashboard from "./components/GoldPriceDashboard";
+import FearGreedIndex from "./components/fear-chart/FearGreedIndex";
 
 import { useGoldPrices } from "./hooks/useGoldPrices";
 import "./App.css";
@@ -40,6 +41,9 @@ function App() {
             loadingProgress={loadingProgress}
             availableCountries={availableCountries}
           />
+
+          {/* Fear & Greed Index Section - Đặt bên dưới bảng giá */}
+          <FearGreedIndex />
         </div>
       </main>
 

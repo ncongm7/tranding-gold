@@ -1,6 +1,6 @@
 import React from "react";
-import FilterBar from "./FilterBar";
-import PriceTable from "./PriceTable";
+import FilterBar from "./filter-bar/FilterBar";
+import PriceTable from "./table-price/PriceTable";
 
 // Presentational component: không chứa logic nghiệp vụ
 // Props: loading, error, displayedPrices, filterOptions, onFilterChange, loadingProgress, availableCountries
