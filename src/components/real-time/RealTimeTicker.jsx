@@ -54,21 +54,14 @@ const RealTimeTicker = () => {
     }
   }, [prices]);
 
-  if (!isConnected) {
+  // Chỉ check prices, không cần check isConnected riêng
+  if (!prices) {
     return (
       <div className="real-time-ticker connecting">
         <div className="ticker-status">
           <span className="status-dot"></span>
-          Đang kết nối dữ liệu real-time...
+          {isConnected ? "Đang tải dữ liệu..." : "Đang kết nối..."}
         </div>
-      </div>
-    );
-  }
-
-  if (!prices) {
-    return (
-      <div className="real-time-ticker">
-        <div className="ticker-status">Đang tải dữ liệu...</div>
       </div>
     );
   }

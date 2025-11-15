@@ -146,16 +146,30 @@
   padding: 0;
 }
 
+/* Grid cho Quốc Tế - 3 cột để hiển thị đủ các cột dữ liệu */
+.price-grid.grid-international {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
 /* Responsive Grid - Chỉ responsive khi màn hình nhỏ (điện thoại/tablet) */
 @media (max-width: 700px) {
   .price-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .price-grid.grid-international {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 500px) {
   .price-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .price-grid.grid-international {
+    grid-template-columns: 1fr;
   }
 }
 

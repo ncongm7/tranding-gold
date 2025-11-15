@@ -14,6 +14,7 @@ import "./App.css";
 function App() {
   // Bộ lọc/sắp xếp nâng cao
   const [filterOptions, setFilterOptions] = useState({
+    region: "vietnam", // 'vietnam' | 'international'
     type: "gold", // 'gold' | 'silver'
     sortBy: null, // 'buyPrice' | 'sellPrice' | 'reputation' | 'spread' | null
     sortOrder: "desc", // 'asc' | 'desc'

@@ -64,10 +64,26 @@ export const useGoldPrices = (filterOptions) => {
 
   // Lọc + Sắp xếp theo reference item (9999 cho vàng, 1KG_BAC_999 cho bạc)
   const displayedPrices = useMemo(() => {
-    // 1) Lọc theo quốc gia
-    let countryFiltered = allPrices;
+    // 0) Lọc theo region (Việt Nam / Quốc Tế)
+    let regionFiltered = allPrices;
+    if (filterOptions.region) {
+      if (filterOptions.region === "vietnam") {
+        // Chỉ lấy vendors Việt Nam
+        regionFiltered = allPrices.filter(
+          (vendor) => vendor.quoc_gia === "Vietnam" || vendor.quoc_gia === "Việt Nam" || !vendor.quoc_gia
+        );
+      } else if (filterOptions.region === "international") {
+        // Chỉ lấy vendors quốc tế (không phải Việt Nam)
+        regionFiltered = allPrices.filter(
+          (vendor) => vendor.quoc_gia && vendor.quoc_gia !== "Vietnam" && vendor.quoc_gia !== "Việt Nam"
+        );
+      }
+    }
+
+    // 1) Lọc theo quốc gia cụ thể (trong region đã chọn)
+    let countryFiltered = regionFiltered;
     if (filterOptions.country && filterOptions.country !== "all") {
-      countryFiltered = allPrices.filter(
+      countryFiltered = regionFiltered.filter(
         (vendor) => vendor.quoc_gia === filterOptions.country
       );
     }

@@ -3,17 +3,20 @@ import { formatPrice, calculateSpread } from "../../services/goldService";
 import { getTrustColor } from "../../utils/trustHelper";
 import "./PriceTable.css";
 
-const PriceTable = ({ vendorData }) => {
+const PriceTable = ({ vendorData, isInternational = false }) => {
   if (!vendorData || !vendorData.items || vendorData.items.length === 0) {
     return null;
   }
 
   return (
-    <div className="price-table-card">
+    <div className={`price-table-card ${isInternational ? 'international-table' : ''}`}>
       <div className="table-header">
         <div className="header-top">
           <div className="header-left-info">
             <h2 className="vendor-name">{vendorData.name}</h2>
+            {vendorData.quoc_gia && (
+              <span className="country-badge">📍 {vendorData.quoc_gia}</span>
+            )}
             <p className="update-time">
               Cập nhật: {vendorData.fetched_at || vendorData.timestamp}
             </p>
@@ -37,6 +40,14 @@ const PriceTable = ({ vendorData }) => {
               <th className="col-product">LOẠI VÀNG</th>
               <th className="col-price">MUA VÀO</th>
               <th className="col-price">BÁN RA</th>
+              {isInternational && (
+                <>
+                  <th className="col-price">GIÁ GỐC (USD)</th>
+                  <th className="col-price">BÁN CHỢ ĐEN</th>
+                  <th className="col-rate">TỶ GIÁ CHỢ ĐEN</th>
+                  <th className="col-rate">TỶ GIÁ NGÂN HÀNG</th>
+                </>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -70,6 +81,22 @@ const PriceTable = ({ vendorData }) => {
                     </td>
                     <td className="price-buy">{formatPrice(item.buy)}</td>
                     <td className="price-sell">{formatPrice(item.sell)}</td>
+                    {isInternational && (
+                      <>
+                        <td className="price-original">
+                          {item.gia_goc ? `$${item.gia_goc.toLocaleString('en-US')}` : 'N/A'}
+                        </td>
+                        <td className="price-black-market">
+                          {formatPrice(item.sell_cho_den)}
+                        </td>
+                        <td className="rate-black">
+                          {item.ty_gia_cho_den ? item.ty_gia_cho_den.toLocaleString('vi-VN') : 'N/A'}
+                        </td>
+                        <td className="rate-bank">
+                          {item.ty_gia_ngan_hang ? item.ty_gia_ngan_hang.toLocaleString('vi-VN') : 'N/A'}
+                        </td>
+                      </>
+                    )}
                   </tr>
                 );
               });

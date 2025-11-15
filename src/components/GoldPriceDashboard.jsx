@@ -60,9 +60,13 @@ const GoldPriceDashboard = ({
               )
             </div>
           )}
-          <div className="price-grid">
+          <div className={`price-grid ${filterOptions.region === 'international' ? 'grid-international' : ''}`}>
             {displayedPrices.map((priceData, index) => (
-              <PriceTable key={index} vendorData={priceData} />
+              <PriceTable 
+                key={index} 
+                vendorData={priceData}
+                isInternational={filterOptions.region === 'international'}
+              />
             ))}
           </div>
         </>

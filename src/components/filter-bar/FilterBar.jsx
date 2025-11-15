@@ -2,11 +2,15 @@ import React from "react";
 import "./FilterBar.css";
 
 // Thanh công cụ lọc/sắp xếp chuyên nghiệp
-// Props: filterOptions { type: 'gold'|'silver', sortBy: 'buyPrice'|'sellPrice'|'reputation'|'spread'|null, sortOrder: 'asc'|'desc', country: 'all'|... }
+// Props: filterOptions { type: 'gold'|'silver', region: 'vietnam'|'international', sortBy: 'buyPrice'|'sellPrice'|'reputation'|'spread'|null, sortOrder: 'asc'|'desc', country: 'all'|... }
 // onFilterChange(next), availableCountries: string[]
 const FilterBar = ({ filterOptions, onFilterChange, availableCountries }) => {
   const setType = (type) => {
     onFilterChange({ ...filterOptions, type });
+  };
+
+  const setRegion = (region) => {
+    onFilterChange({ ...filterOptions, region });
   };
 
   const setCountry = (country) => {
@@ -72,6 +76,26 @@ const FilterBar = ({ filterOptions, onFilterChange, availableCountries }) => {
     <div className="filter-bar">
       <div className="filter-container">
         <div className="toolbar">
+          {/* Region pills - Việt Nam / Quốc Tế */}
+          <div className="pill-group">
+            <button
+              className={`pill-btn ${
+                filterOptions.region === "vietnam" ? "active" : ""
+              }`}
+              onClick={() => setRegion("vietnam")}
+            >
+              🇻🇳 Việt Nam
+            </button>
+            <button
+              className={`pill-btn ${
+                filterOptions.region === "international" ? "active" : ""
+              }`}
+              onClick={() => setRegion("international")}
+            >
+              🌍 Quốc Tế
+            </button>
+          </div>
+
           {/* Type pills */}
           <div className="pill-group">
             <button
